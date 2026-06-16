@@ -70,8 +70,8 @@ class FadeService : Service() {
             else -> {
                 val duration = intent?.getLongExtra(EXTRA_DURATION, DEFAULT_DURATION)
                     ?: return START_NOT_STICKY
-                val curveType = intent?.getIntExtra(EXTRA_CURVE, CURVE_EXPONENTIAL)
-                    ?: CURVE_EXPONENTIAL
+                val curveType = intent?.getIntExtra(EXTRA_CURVE, CURVE_LINEAR)
+                    ?: CURVE_LINEAR
                 startFade(duration, curveType)
             }
         }

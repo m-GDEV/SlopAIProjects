@@ -18,6 +18,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
+import com.google.android.material.color.DynamicColors
 import android.Manifest
 
 class MainActivity : AppCompatActivity() {
@@ -46,6 +47,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        DynamicColors.applyToActivityIfAvailable(this)
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         initViews()
@@ -144,7 +146,7 @@ class MainActivity : AppCompatActivity() {
             R.id.curve_linear -> FadeService.CURVE_LINEAR
             R.id.curve_exponential -> FadeService.CURVE_EXPONENTIAL
             R.id.curve_logarithmic -> FadeService.CURVE_LOGARITHMIC
-            else -> FadeService.CURVE_EXPONENTIAL
+            else -> FadeService.CURVE_LINEAR
         }
     }
 
