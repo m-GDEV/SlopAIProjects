@@ -206,14 +206,25 @@
             android:layout_height="wrap_content"
             android:text="Device Admin: Checking..."
             android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btn_enable_admin"
+        <TextView
+            android:id="@+id/admin_explanation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Enable Device Admin" />
+            android:text="Required to automatically turn off the screen when the fade finishes. Without it, you'll need to lock the phone manually."
+            android:textSize="12sp"
+            android:visibility="gone"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_enable_admin"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="Enable Device Admin"
+            app:cornerRadius="24dp"
+            android:visibility="gone" />
 
     </LinearLayout>
 
