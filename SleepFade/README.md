@@ -33,6 +33,10 @@ Requires Android SDK (targets API 34, min API 26).
 
 Device Admin must be enabled manually: Settings → Security → Device admin apps → SleepFade.
 
+## OpenCode Session
+
+This project was built interactively with OpenCode using session `ses_132454635ffeyMgqR0Fy46vU7N`. The full development conversation — debugging Samsung admin activation, iterating on UI, and tuning the fade algorithm — is preserved in that session log.
+
 ## Stack
 
 - **Kotlin** — main language
