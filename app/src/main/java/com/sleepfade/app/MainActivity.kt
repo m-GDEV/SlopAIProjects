@@ -26,7 +26,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btn5m: Button
     private lateinit var btn10m: Button
     private lateinit var btn15m: Button
+    private lateinit var btn20m: Button
     private lateinit var btn30m: Button
+    private lateinit var btn45m: Button
     private lateinit var btn60m: Button
     private lateinit var durationSlider: SeekBar
     private lateinit var durationLabel: TextView
@@ -64,7 +66,9 @@ class MainActivity : AppCompatActivity() {
         btn5m = findViewById(R.id.btn_5m)
         btn10m = findViewById(R.id.btn_10m)
         btn15m = findViewById(R.id.btn_15m)
+        btn20m = findViewById(R.id.btn_20m)
         btn30m = findViewById(R.id.btn_30m)
+        btn45m = findViewById(R.id.btn_45m)
         btn60m = findViewById(R.id.btn_60m)
         durationSlider = findViewById(R.id.duration_slider)
         durationLabel = findViewById(R.id.duration_label)
@@ -84,7 +88,9 @@ class MainActivity : AppCompatActivity() {
         btn5m.setOnClickListener { setDurationPreset(5) }
         btn10m.setOnClickListener { setDurationPreset(10) }
         btn15m.setOnClickListener { setDurationPreset(15) }
+        btn20m.setOnClickListener { setDurationPreset(20) }
         btn30m.setOnClickListener { setDurationPreset(30) }
+        btn45m.setOnClickListener { setDurationPreset(45) }
         btn60m.setOnClickListener { setDurationPreset(60) }
 
         durationSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
