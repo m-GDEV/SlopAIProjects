@@ -112,13 +112,14 @@ class MainActivity : AppCompatActivity() {
             AlertDialog.Builder(this)
                 .setTitle("Enable Device Admin")
                 .setMessage(
-                    "SleepFade needs Device Admin permission to automatically " +
-                    "lock your screen when the fade finishes.\n\n" +
-                    "After tapping Open Settings:\n" +
-                    "1. Find \"SleepFade\" in the list\n" +
-                    "2. Tap the toggle to enable it\n" +
-                    "3. Tap \"Activate\" to confirm\n" +
-                    "4. Press Back to return here"
+                    "SleepFade needs Device Admin permission to auto-lock " +
+                    "your screen when the fade finishes.\n\n" +
+                    "1. Tap 'Open Settings' below\n" +
+                    "2. Find 'SleepFade' and tap the toggle to enable it\n" +
+                    "3. Confirm with 'Activate'\n" +
+                    "4. Press Back to return\n\n" +
+                    "If SleepFade doesn't appear in the list, manually go to:\n" +
+                    "Settings → Security → Other security → Device admin apps"
                 )
                 .setPositiveButton("Open Settings") { _, _ ->
                     openAdminSettings()
@@ -232,29 +233,20 @@ class MainActivity : AppCompatActivity() {
 
     private fun openAdminSettings() {
         try {
-            val intent = Intent().apply {
-                component = ComponentName(
-                    "com.android.settings",
-                    "com.android.settings.Settings\$DeviceAdminSettingsActivity"
+            val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+                putExtra(
+                    DevicePolicyManager.EXTRA_DEVICE_ADMIN,
+                    ComponentName(this@MainActivity, SleepFadeDeviceAdminReceiver::class.java)
                 )
             }
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {
             try {
-                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                    putExtra(
-                        DevicePolicyManager.EXTRA_DEVICE_ADMIN,
-                        ComponentName(this@MainActivity, SleepFadeDeviceAdminReceiver::class.java)
-                    )
-                }
-                startActivity(intent)
-            } catch (e2: ActivityNotFoundException) {
-                try {
-                    startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
-                } catch (e3: Exception) {
-                    Log.e("SleepFade", "Failed to open admin settings", e3)
-                    Toast.makeText(this, "Enable device admin in Settings → Security", Toast.LENGTH_LONG).show()
-                }
+                startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                Toast.makeText(this, "Go to: Security → Other security → Device admin apps", Toast.LENGTH_LONG).show()
+            } catch (e3: Exception) {
+                Log.e("SleepFade", "Failed to open admin settings", e3)
+                Toast.makeText(this, "Open Settings → Security → Device admin apps", Toast.LENGTH_LONG).show()
             }
         }
     }
