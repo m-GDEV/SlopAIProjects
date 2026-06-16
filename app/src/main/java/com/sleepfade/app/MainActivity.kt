@@ -116,17 +116,15 @@ class MainActivity : AppCompatActivity() {
 
         btnEnableAdmin.setOnClickListener {
             AlertDialog.Builder(this)
-                .setTitle("Enable Device Admin")
+                .setTitle("Enable Screen Auto-Lock")
                 .setMessage(
-                    "Screen auto-lock requires Device Admin permission.\n\n" +
-                    "1. Tap \"Open Settings\"\n" +
-                    "2. Go to: Security → Other security → Device admin apps\n" +
-                    "3. Find SleepFade and toggle it ON\n\n" +
-                    "Note: On some Samsung devices, SleepFade may not appear in the list.\n" +
-                    "The volume fade still works perfectly without this step —\n" +
-                    "you'll just need to lock the screen manually."
+                    "This allows SleepFade to automatically lock your screen when the fade ends.\n\n" +
+                    "1. Tap \"Open App Settings\"\n" +
+                    "2. Scroll down and find \"Activate device admin\" option\n" +
+                    "3. Enable it for SleepFade\n" +
+                    "4. Press Back to return"
                 )
-                .setPositiveButton("Open Settings") { _, _ ->
+                .setPositiveButton("Open App Settings") { _, _ ->
                     openAdminSettings()
                 }
                 .setNegativeButton("Not Now", null)
@@ -243,21 +241,18 @@ class MainActivity : AppCompatActivity() {
     private fun openAdminSettings() {
         hasAttemptedAdmin = true
         try {
-            startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
-            Toast.makeText(this, "Go to: Security → Other security → Device admin apps → SleepFade → toggle ON", Toast.LENGTH_LONG).show()
+            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                data = android.net.Uri.parse("package:com.sleepfade.app")
+            }
+            startActivity(intent)
+            Toast.makeText(this, "Scroll down to enable device admin", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
-            Log.e("SleepFade", "Security settings failed", e)
+            Log.e("SleepFade", "App detail settings failed", e)
             try {
-                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
-                    putExtra(
-                        DevicePolicyManager.EXTRA_DEVICE_ADMIN,
-                        ComponentName(this@MainActivity, SleepFadeDeviceAdminReceiver::class.java)
-                    )
-                }
-                startActivity(intent)
+                startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                Toast.makeText(this, "Go to: Security → Other security → Device admin apps → SleepFade", Toast.LENGTH_LONG).show()
             } catch (e2: Exception) {
-                Log.e("SleepFade", "Admin intent also failed", e2)
-                Toast.makeText(this, "Please go: Settings → Security → Device admin → enable SleepFade", Toast.LENGTH_LONG).show()
+                Log.e("SleepFade", "Security settings also failed", e2)
             }
         }
     }
