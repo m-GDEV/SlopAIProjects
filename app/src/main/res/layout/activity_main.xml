@@ -212,7 +212,7 @@
             android:id="@+id/admin_explanation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Required to automatically turn off the screen when the fade finishes. Without it, you'll need to lock the phone manually."
+            android:text="Required to auto-lock the screen when fade ends. Tap the button below, find SleepFade in the list, and toggle it ON."
             android:textSize="12sp"
             android:visibility="gone"
             android:layout_marginTop="4dp"
