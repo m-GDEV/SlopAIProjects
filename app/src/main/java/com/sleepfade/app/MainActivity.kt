@@ -1,0 +1,233 @@
+package com.sleepfade.app
+
+import android.app.admin.DevicePolicyManager
+import android.content.ActivityNotFoundException
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.util.Log
+import android.widget.Button
+import android.widget.RadioGroup
+import android.widget.SeekBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Observer
+import android.Manifest
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var btn5m: Button
+    private lateinit var btn10m: Button
+    private lateinit var btn15m: Button
+    private lateinit var btn30m: Button
+    private lateinit var btn60m: Button
+    private lateinit var durationSlider: SeekBar
+    private lateinit var durationLabel: TextView
+    private lateinit var curveGroup: RadioGroup
+    private lateinit var btnStartStop: Button
+    private lateinit var statusVolume: TextView
+    private lateinit var statusTime: TextView
+    private lateinit var statusText: TextView
+    private lateinit var adminStatus: TextView
+    private lateinit var btnEnableAdmin: Button
+
+    private var isRunning = false
+
+    private val stateObserver = Observer<FadeState> { state ->
+        updateStatus(state)
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+        initViews()
+        setupListeners()
+        FadeService.state.observe(this, stateObserver)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateAdminStatus()
+    }
+
+    private fun initViews() {
+        btn5m = findViewById(R.id.btn_5m)
+        btn10m = findViewById(R.id.btn_10m)
+        btn15m = findViewById(R.id.btn_15m)
+        btn30m = findViewById(R.id.btn_30m)
+        btn60m = findViewById(R.id.btn_60m)
+        durationSlider = findViewById(R.id.duration_slider)
+        durationLabel = findViewById(R.id.duration_label)
+        curveGroup = findViewById(R.id.curve_group)
+        btnStartStop = findViewById(R.id.btn_start_stop)
+        statusVolume = findViewById(R.id.status_volume)
+        statusTime = findViewById(R.id.status_time)
+        statusText = findViewById(R.id.status_text)
+        adminStatus = findViewById(R.id.admin_status)
+        btnEnableAdmin = findViewById(R.id.btn_enable_admin)
+        updateDurationLabel()
+        updateAdminStatus()
+    }
+
+    private fun setupListeners() {
+        btn5m.setOnClickListener { setDurationPreset(5) }
+        btn10m.setOnClickListener { setDurationPreset(10) }
+        btn15m.setOnClickListener { setDurationPreset(15) }
+        btn30m.setOnClickListener { setDurationPreset(30) }
+        btn60m.setOnClickListener { setDurationPreset(60) }
+
+        durationSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (fromUser) updateDurationLabel()
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
+        btnStartStop.setOnClickListener {
+            if (isRunning) stopFade() else startFade()
+        }
+
+        btnEnableAdmin.setOnClickListener {
+            val cn = ComponentName(this@MainActivity, SleepFadeDeviceAdminReceiver::class.java)
+            try {
+                val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
+                    putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, cn)
+                    putExtra(
+                        DevicePolicyManager.EXTRA_ADD_EXPLANATION,
+                        "Required to lock screen when fade completes."
+                    )
+                }
+                startActivity(intent)
+            } catch (e: ActivityNotFoundException) {
+                try {
+                    val intent = Intent().apply {
+                        component = ComponentName(
+                            "com.android.settings",
+                            "com.android.settings.Settings\$DeviceAdminSettingsActivity"
+                        )
+                    }
+                    startActivity(intent)
+                } catch (e2: Exception) {
+                    try {
+                        startActivity(Intent(Settings.ACTION_SECURITY_SETTINGS))
+                    } catch (e3: Exception) {
+                        Log.e("SleepFade", "All admin intent methods failed", e3)
+                        Toast.makeText(this, "Enable device admin in system settings", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }
+        }
+    }
+
+    private fun setDurationPreset(minutes: Int) {
+        durationSlider.progress = minutes - 1
+        updateDurationLabel()
+    }
+
+    private fun updateDurationLabel() {
+        val minutes = durationSlider.progress + 1
+        durationLabel.text = "$minutes minutes"
+    }
+
+    private fun getSelectedCurve(): Int {
+        return when (curveGroup.checkedRadioButtonId) {
+            R.id.curve_linear -> FadeService.CURVE_LINEAR
+            R.id.curve_exponential -> FadeService.CURVE_EXPONENTIAL
+            R.id.curve_logarithmic -> FadeService.CURVE_LOGARITHMIC
+            else -> FadeService.CURVE_EXPONENTIAL
+        }
+    }
+
+    private fun startFade() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                REQUEST_NOTIFICATION_PERMISSION
+            )
+            return
+        }
+        doStartFade()
+    }
+
+    private fun doStartFade() {
+        val duration = (durationSlider.progress + 1) * 60 * 1000L
+        val curve = getSelectedCurve()
+        val intent = Intent(this, FadeService::class.java).apply {
+            putExtra(FadeService.EXTRA_DURATION, duration)
+            putExtra(FadeService.EXTRA_CURVE, curve)
+        }
+        startForegroundService(intent)
+        isRunning = true
+        btnStartStop.text = "Stop Fade"
+    }
+
+    private fun stopFade() {
+        Intent(this, FadeService::class.java).apply {
+            action = FadeService.ACTION_STOP
+        }.also { startService(it) }
+        isRunning = false
+        btnStartStop.text = "Start Fade"
+    }
+
+    private fun updateStatus(state: FadeState) {
+        isRunning = state.isRunning
+        btnStartStop.text = if (state.isRunning) "Stop Fade" else "Start Fade"
+        statusVolume.text = "Volume: ${state.displayPercent}%"
+        statusTime.text = "Elapsed: ${formatDuration(state.elapsed)} / ${formatDuration(state.duration)}"
+        statusText.text = when {
+            state.isRunning -> "Fading..."
+            state.isCompleted -> "Fade complete"
+            state.cancelled && state.elapsed > 0L -> "Cancelled (manual volume change)"
+            else -> "Ready"
+        }
+    }
+
+    private fun formatDuration(millis: Long): String {
+        val totalSeconds = millis / 1000
+        val minutes = totalSeconds / 60
+        val seconds = totalSeconds % 60
+        return "%d:%02d".format(minutes, seconds)
+    }
+
+    private fun updateAdminStatus() {
+        val dpm = getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        val cn = ComponentName(this, SleepFadeDeviceAdminReceiver::class.java)
+        val isAdmin = dpm.isAdminActive(cn)
+        if (isAdmin) {
+            adminStatus.text = "Device Admin: Enabled"
+            adminStatus.setTextColor(0xFF4CAF50.toInt())
+            btnEnableAdmin.visibility = android.view.View.GONE
+        } else {
+            adminStatus.text = "Device Admin: Not Enabled (screen won't turn off)"
+            adminStatus.setTextColor(0xFFF44336.toInt())
+            btnEnableAdmin.visibility = android.view.View.VISIBLE
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQUEST_NOTIFICATION_PERMISSION) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                doStartFade()
+            } else {
+                Toast.makeText(this, "Notification permission required for fade", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    companion object {
+        private const val REQUEST_NOTIFICATION_PERMISSION = 100
+    }
+}
