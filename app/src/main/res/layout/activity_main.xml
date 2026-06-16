@@ -36,85 +36,84 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="8dp"
-            android:weightSum="7">
+            android:layout_marginTop="8dp">
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_5m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="3dp"
                 android:text="5m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_10m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="2dp"
                 android:text="10m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_15m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="2dp"
                 android:text="15m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_20m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="2dp"
                 android:text="20m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_30m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="2dp"
                 android:text="30m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_45m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="2dp"
                 android:text="45m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
-            <com.google.android.material.button.MaterialButton
+            <com.google.android.material.chip.Chip
                 android:id="@+id/btn_60m"
-
+                style="@style/Widget.Material3.Chip.Assist.Elevated"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
                 android:layout_marginStart="3dp"
                 android:text="60m"
-                android:textSize="11sp"
-                app:cornerRadius="20dp" />
+                android:textSize="12sp"
+                app:chipCornerRadius="20dp" />
 
         </LinearLayout>
 
