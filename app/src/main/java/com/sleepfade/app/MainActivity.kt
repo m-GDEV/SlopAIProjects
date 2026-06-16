@@ -118,11 +118,13 @@ class MainActivity : AppCompatActivity() {
             AlertDialog.Builder(this)
                 .setTitle("Enable Device Admin")
                 .setMessage(
-                    "Needed to auto-lock the screen when fade finishes.\n\n" +
+                    "Screen auto-lock requires Device Admin permission.\n\n" +
                     "1. Tap \"Open Settings\"\n" +
-                    "2. Go to: Other security → Device admin apps\n" +
-                    "3. Find SleepFade and toggle it ON\n" +
-                    "4. Press Back to return"
+                    "2. Go to: Security → Other security → Device admin apps\n" +
+                    "3. Find SleepFade and toggle it ON\n\n" +
+                    "Note: On some Samsung devices, SleepFade may not appear in the list.\n" +
+                    "The volume fade still works perfectly without this step —\n" +
+                    "you'll just need to lock the screen manually."
                 )
                 .setPositiveButton("Open Settings") { _, _ ->
                     openAdminSettings()
@@ -225,7 +227,7 @@ class MainActivity : AppCompatActivity() {
             adminExplanation.visibility = android.view.View.GONE
             btnEnableAdmin.visibility = android.view.View.GONE
         } else {
-            adminStatus.text = "Device Admin: Not Enabled"
+            adminStatus.text = "Screen Auto-Lock: Not Enabled"
             adminStatus.setTextColor(0xFFF44336.toInt())
             adminExplanation.visibility = android.view.View.VISIBLE
             btnEnableAdmin.visibility = android.view.View.VISIBLE
