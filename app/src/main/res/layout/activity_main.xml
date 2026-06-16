@@ -138,7 +138,13 @@
             android:layout_height="56dp"
             android:text="Start Fade"
             android:textSize="16sp"
-            android:layout_marginBottom="32dp" />
+            android:layout_marginBottom="16dp" />
+
+        <com.sleepfade.app.VolumeHistogramView
+            android:id="@+id/histogram"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginBottom="16dp" />
 
         <TextView
             android:layout_width="wrap_content"

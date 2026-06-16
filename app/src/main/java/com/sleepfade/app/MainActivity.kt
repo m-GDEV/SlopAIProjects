@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -35,11 +36,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var statusText: TextView
     private lateinit var adminStatus: TextView
     private lateinit var btnEnableAdmin: Button
+    private lateinit var histogram: VolumeHistogramView
 
     private var isRunning = false
 
     private val stateObserver = Observer<FadeState> { state ->
         updateStatus(state)
+        histogram.setState(state)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,6 +73,7 @@ class MainActivity : AppCompatActivity() {
         statusText = findViewById(R.id.status_text)
         adminStatus = findViewById(R.id.admin_status)
         btnEnableAdmin = findViewById(R.id.btn_enable_admin)
+        histogram = findViewById(R.id.histogram)
         updateDurationLabel()
         updateAdminStatus()
     }
@@ -158,6 +162,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun doStartFade() {
+        val audioManager = getSystemService(AUDIO_SERVICE) as AudioManager
+        val currentVol = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC)
+        val maxVol = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        val volPercent = currentVol * 100 / maxVol
+
+        if (volPercent == 0) {
+            Toast.makeText(this, "Volume is already at 0%, nothing to fade", Toast.LENGTH_SHORT).show()
+            return
+        }
+        if (volPercent < 30) {
+            Toast.makeText(this, "Volume is below 30%, fade may be very brief", Toast.LENGTH_LONG).show()
+        }
+
         val duration = (durationSlider.progress + 1) * 60 * 1000L
         val curve = getSelectedCurve()
         val intent = Intent(this, FadeService::class.java).apply {
