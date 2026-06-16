@@ -31,8 +31,8 @@ class VolumeHistogramView(context: Context, attrs: AttributeSet?) : View(context
         gridPaint.strokeWidth = 1f
         tickPaint.color = Color.argb(if (isDark) 80 else 40, 255 - base, 255 - base, 255 - base)
         tickPaint.strokeWidth = 2f
-        labelPaint.color = Color.argb(if (isDark) 180 else 128, 255 - base, 255 - base, 255 - base)
-        labelPaint.textSize = resources.displayMetrics.scaledDensity * 10f
+        labelPaint.color = Color.argb(if (isDark) 220 else 180, 255 - base, 255 - base, 255 - base)
+        labelPaint.textSize = resources.displayMetrics.scaledDensity * 11f
         labelPaint.textAlign = Paint.Align.LEFT
     }
 

@@ -41,7 +41,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_5m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -52,7 +52,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_10m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -63,7 +63,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_15m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -74,7 +74,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_20m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -85,7 +85,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_30m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -96,7 +96,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_45m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -107,7 +107,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_60m"
-                style="@style/Widget.Material3.Button.TonalButton"
+
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
